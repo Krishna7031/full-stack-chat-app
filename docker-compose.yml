@@ -1,0 +1,56 @@
+version: '3.8'
+
+services:
+  frontend:
+    image: iemafzal/frontend:v1
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    networks:
+      - chat-network
+    environment:
+      - BACKEND_URL=http://backend:5001
+
+  backend:
+    image: krishna7031/chatapp-backend:latest
+    ports:
+      - "5001:5001"
+    depends_on:
+      - mongo
+    environment:
+      - MONGODB_URI=mongodb://mongoadmin:secret@mongodb:27017/dbname?authSource=admin
+      - PORT=5001
+      - NODE_ENV=production
+      - JWT_SECRET=eyJhbGciOiJIUzI1NiJ9.eyJSb2xlIjoiQWRtaW4iLCJJc3N1ZXIiOiJJc3N1ZXIiLCJVc2VybmFtZSI6IkphdmFJblVzZSIsImV4cCI6MTc0NzIwNjIyMCwiaWF0IjoxNzQ3MjA2MjIwfQ.Uwx7E2hY_cJgYeA1Rh0ZtKcaMz45Vo9vH5LmnhUdIas
+    networks:
+      - chat-network
+
+  mongo:
+    image: mongo:latest
+    ports:
+      - "27017:27017"
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=mongoadmin
+      - MONGO_INITDB_ROOT_PASSWORD=secret
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - chat-network
+
+networks:
+  chat-network:
+    driver: bridge
+
+volumes:
+  mongodb_data:
+
+
+
+
+
+
+
+
+
+
